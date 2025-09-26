@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Restaurant elegant color scheme */
+    --background: 28 25% 97%;
+    --foreground: 28 15% 12%;
+
+    --card: 28 30% 98%;
+    --card-foreground: 28 15% 12%;
+
+    --popover: 28 30% 98%;
+    --popover-foreground: 28 15% 12%;
+
+    /* Golden primary colors for elegance */
+    --primary: 42 78% 55%;
+    --primary-foreground: 28 15% 12%;
+
+    /* Warm secondary tones */
+    --secondary: 28 20% 94%;
+    --secondary-foreground: 28 15% 12%;
+
+    --muted: 28 15% 92%;
+    --muted-foreground: 28 10% 45%;
+
+    /* Accent warm gold */
+    --accent: 45 85% 65%;
+    --accent-foreground: 28 15% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 28 30% 98%;
+
+    --border: 28 20% 88%;
+    --input: 28 20% 88%;
+    --ring: 42 78% 55%;
+
+    /* Restaurant specific colors */
+    --table-available: 120 45% 55%;
+    --table-selected: 42 78% 55%;
+    --table-occupied: 0 65% 55%;
+    --table-reserved: 28 10% 65%;
+
+    /* Gradients for elegant effects */
+    --gradient-primary: linear-gradient(135deg, hsl(42 78% 55%), hsl(45 85% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(28 25% 97%), hsl(28 20% 94%));
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode restaurant theme */
+    --background: 28 15% 8%;
+    --foreground: 28 20% 92%;
+
+    --card: 28 15% 10%;
+    --card-foreground: 28 20% 92%;
+
+    --popover: 28 15% 10%;
+    --popover-foreground: 28 20% 92%;
+
+    --primary: 42 78% 65%;
+    --primary-foreground: 28 15% 8%;
+
+    --secondary: 28 15% 15%;
+    --secondary-foreground: 28 20% 92%;
+
+    --muted: 28 10% 18%;
+    --muted-foreground: 28 8% 60%;
+
+    --accent: 45 85% 70%;
+    --accent-foreground: 28 15% 8%;
+
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 28 20% 92%;
+
+    --border: 28 15% 20%;
+    --input: 28 15% 20%;
+    --ring: 42 78% 65%;
+
+    /* Dark mode table colors */
+    --table-available: 120 40% 60%;
+    --table-selected: 42 78% 65%;
+    --table-occupied: 0 60% 60%;
+    --table-reserved: 28 8% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(42 78% 65%), hsl(45 85% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(28 15% 8%), hsl(28 15% 15%));
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Table styles */
+  .table-circle {
+    @apply w-12 h-12 md:w-16 md:h-16 rounded-full border-2 transition-all duration-300 cursor-pointer
+           flex items-center justify-center text-xs md:text-sm font-medium
+           hover:scale-110 hover:shadow-lg active:scale-95;
+  }
+  
+  .table-square {
+    @apply w-12 h-8 md:w-16 md:h-12 rounded-lg border-2 transition-all duration-300 cursor-pointer
+           flex items-center justify-center text-xs md:text-sm font-medium
+           hover:scale-110 hover:shadow-lg active:scale-95;
+  }
+  
+  .table-available {
+    @apply border-green-500 bg-green-50 text-green-700 hover:bg-green-100
+           dark:border-green-400 dark:bg-green-950 dark:text-green-300 dark:hover:bg-green-900;
+  }
+  
+  .table-selected {
+    @apply border-primary bg-primary/20 text-primary hover:bg-primary/30
+           shadow-lg ring-2 ring-primary/50;
+  }
+  
+  .table-occupied {
+    @apply border-red-500 bg-red-50 text-red-700 cursor-not-allowed
+           dark:border-red-400 dark:bg-red-950 dark:text-red-300 opacity-60;
+  }
+  
+  .table-reserved {
+    @apply border-muted-foreground bg-muted text-muted-foreground cursor-not-allowed opacity-60;
+  }
+
+  /* Animation utilities */
+  .fade-in {
+    @apply animate-in fade-in-0 duration-300;
+  }
+  
+  .slide-in {
+    @apply animate-in slide-in-from-right-4 duration-300;
+  }
+}
